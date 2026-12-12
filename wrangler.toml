@@ -1,0 +1,23 @@
+name = "peerjs-signal"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Cloudflare에 있는 nexalab.app 존에 서브도메인으로 연결 (DNS 레코드는 자동 생성)
+routes = [
+  { pattern = "peer.nexalab.app", custom_domain = true }
+]
+
+[vars]
+# 접속을 허용할 웹 주소 (쉼표로 구분, * 와일드카드 가능). 모두 허용하려면 "*"
+ALLOWED_ORIGINS = "https://nexalab.app,https://*.nexalab.app,http://localhost:*,http://127.0.0.1:*"
+# 비워두면 key 검사 안 함. 값을 넣으면 클라이언트의 key 옵션이 같아야 접속 가능
+PEER_KEY = ""
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "SignalHub"
+
+# 무료 플랜에서도 쓸 수 있는 SQLite 기반 Durable Object
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SignalHub"]
